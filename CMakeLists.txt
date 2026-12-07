@@ -28,7 +28,7 @@ juce_add_plugin(GHOSTBUS_EQ
     COPY_PLUGIN_AFTER_BUILD FALSE
     VST3_CATEGORIES Fx EQ)
 
-juce_generate_ juce_header(GHOSTBUS_EQ)
+juce_generate_juce_header(GHOSTBUS_EQ)
 target_sources(GHOSTBUS_EQ PRIVATE
     Source/PluginProcessor.cpp Source/PluginEditor.cpp
     Source/EQBand.cpp Source/EQGraph.cpp
@@ -40,3 +40,7 @@ target_link_libraries(GHOSTBUS_EQ PRIVATE
     juce::juce_audio_utils juce::juce_dsp
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags
            juce::juce_recommended_warning_flags)
+
+# JUCE provides GHOSTBUS_EQ_Standalone as the actual application target.
+# This named convenience target makes the GUI preview easy to build directly.
+add_custom_target(GHOSTBUS_EQ_Preview DEPENDS GHOSTBUS_EQ_Standalone)

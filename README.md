@@ -2,6 +2,30 @@
 
 A dark, resizable, eight-band parametric equalizer for VST3 and Standalone, built with JUCE 8 and C++17. It includes per-band filter types and slope selection, smoothed stereo processing, a log-frequency response display, a real-time FFT analyzer, host-automatable parameters, and ten factory presets.
 
+## Preview the interface on Windows 10/11
+
+The Standalone application opens the full plugin editor without requiring FL Studio or installing the VST3. Install Visual Studio 2022 with **Desktop development with C++**, CMake 3.22+, Git, and a working internet connection (the first configure downloads JUCE 8.0.6).
+
+Open PowerShell in the cloned repository and run:
+
+```powershell
+.\preview.ps1
+```
+
+The script configures the CMake build, compiles the Standalone app in Release mode, then launches it automatically. If you want to explicitly select Visual Studio 2022, run:
+
+```powershell
+.\preview.ps1 -Generator "Visual Studio 17 2022"
+```
+
+The standalone application is built by CMake target `GHOSTBUS_EQ_Standalone`; the convenient `GHOSTBUS_EQ_Preview` target can also be built directly after configuring:
+
+```powershell
+cmake --build build --config Release --target GHOSTBUS_EQ_Preview
+```
+
+To capture and share the actual interface, launch the preview and press **Win+Shift+S** to use the Windows Snipping Tool. The editor opens at 1100 × 650 and can be resized. Its graph, band nodes, analyzer, band controls, and bottom toolbar are part of the same editor shown in Standalone and in the VST3 host.
+
 ## Build on Windows 10/11
 
 1. Install Visual Studio 2022 with the **Desktop development with C++** workload and a recent CMake (3.22+).
